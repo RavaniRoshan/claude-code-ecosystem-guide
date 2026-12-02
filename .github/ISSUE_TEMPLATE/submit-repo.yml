@@ -1,51 +1,38 @@
-name: Submit a repo
-description: Point the field guide at a repository that belongs in one of the 11 domains
+name: Suggest a skill, integration or workflow
+description: Propose an addition to the workflow catalog or the ecosystem directory.
+title: "[Submission] "
 labels: ["submission"]
 body:
-  - type: input
-    id: url
-    attributes:
-      label: Repository URL
-      placeholder: https://github.com/owner/repo
-    validations:
-      required: true
   - type: dropdown
-    id: domain
+    id: kind
     attributes:
-      label: Which domain?
-      options:
-        - Foundations & catalogues
-        - Skill packs & harnesses
-        - Memory, context & codebase intelligence
-        - Design, UI & diagrams
-        - Video: reels, cuts, full productions
-        - Music, voice & audio
-        - Images, 3D & game assets
-        - Documents, decks & knowledge work
-        - Web, browser & research
-        - Business ops, marketing & publishing
-        - Science & specialist domains
-        - Somewhere else / new domain idea
-    validations:
-      required: true
-  - type: textarea
-    id: what
-    attributes:
-      label: What does it actually do?
-      description: One plain sentence — no marketing voice.
-      placeholder: Turns long-form video or audio into vertical shorts locally.
-    validations:
-      required: true
-  - type: textarea
-    id: use
-    attributes:
-      label: Point it at
-      description: Who should reach for this first?
-      placeholder: Repurposing podcasts and streams.
+      label: What are you proposing?
+      options: [Skill, MCP integration, Workflow kit, Directory repository, Correction]
     validations:
       required: true
   - type: input
     id: source
     attributes:
-      label: Where did you find it?
-      description: For new repos without star proof. Leave empty otherwise.
+      label: Primary source
+      description: Link the provider setup guide, SKILL.md, or repository.
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category or workflow
+      placeholder: Database / review a Postgres migration
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What did you use it for?
+      description: Describe the input, the result, and one way another person can check it.
+    validations:
+      required: true
+  - type: textarea
+    id: install
+    attributes:
+      label: Setup and limitations
+      description: Include the install command or setup link, any account requirements and the version you tried. Omit credentials.

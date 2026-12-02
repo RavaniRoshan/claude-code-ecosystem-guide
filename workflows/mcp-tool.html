@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build and evaluate an MCP tool | Claude Code Field Guide</title>
+<meta name="description" content="A local, read-only tool with a fixture-backed evaluation and a documented client call."><meta property="og:type" content="website">
+<meta property="og:title" content="Build and evaluate an MCP tool | Claude Code Field Guide"><meta property="og:description" content="A local, read-only tool with a fixture-backed evaluation and a documented client call.">
+<meta property="og:image" content="https://ravaniroshan.github.io/claude-code-ecosystem-guide/docs/assets/v2-catalog.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ravaniroshan.github.io/claude-code-ecosystem-guide/workflows/mcp-tool.html"><link rel="stylesheet" href="../site/guide.css">
+<script defer src="../site/guide.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><nav class="wrap"><a class="brand" href="../index.html"><span aria-hidden="true" class="mark">fg</span>Claude Code Field Guide</a>
+<div class="links"><a href="../index.html#workflows">Workflows</a><a href="../index.html#catalog">Catalog</a><a href="../directory.html">Directory</a><a href="https://github.com/RavaniRoshan/claude-code-ecosystem-guide">GitHub</a></div></nav></header>
+<main id="main" class="wrap"><article class="kit-page"><a class="back" href="../index.html#workflows">← All workflows</a>
+<header><div class="eyebrow">Agent development / Workflow kit</div><h1>Build and evaluate an MCP tool</h1><p class="lead">A local, read-only tool with a fixture-backed evaluation and a documented client call.</p></header>
+<div class="kit-columns"><div class="kit-main"><section><h2>Install the skills</h2>
+<p>From the project you want to work in, use Node.js 22.20 or later, npm and Git. Run the block below to copy the selected skills into <code>.claude/skills/</code>. Existing copies with the same names can be replaced.</p>
+<div class="snippet"><div class="snip-head"><span>Project terminal</span><button type="button" class="copy" hidden>Copy</button></div>
+<pre tabindex="0"><code>npx --yes skills@1.10.0 add anthropics/skills@6e83444ffacecd38b93d1be8381967de84a427f6 --skill mcp-builder skill-creator --agent claude-code --copy --yes</code></pre></div><p>Start Claude Code in that project and enter <code>/skills</code> to check the installed names.</p></section>
+<section><h2>Try it on your project</h2><p><strong>Bring along</strong> · A small API contract, sanitized example responses and a local MCP SDK project. Live Claude API calls require your own credentials. Claude Code includes /claude-api for client-side SDK questions.</p><ol class="steps"><li>Design one read operation with an explicit input schema and a predictable failure response.</li><li>Exercise it from a client using fixtures, recording the tool request and the returned result.</li><li>Write a small skill that teaches the call and compare it with a baseline on ambiguous prompts.</li></ol><div class="snippet"><div class="snip-head"><span>Starter prompt</span><button type="button" class="copy" hidden>Copy</button></div>
+<pre tabindex="0"><code>Build one local MCP tool for the read operation in this API contract. Use fixture data. Document how an Anthropic SDK client could call it, then draft a skill and three eval prompts. Include a case where the tool should stay unused.</code></pre></div></section>
+<section class="result"><h2>Check the result</h2><p>A valid input returns the expected fixture, an invalid input produces a useful error, and the eval records when the tool should be called.</p></section>
+</div><aside class="kit-aside"><div class="eyebrow">In this kit</div><ul><li><a href="https://github.com/anthropics/skills/blob/6e83444ffacecd38b93d1be8381967de84a427f6/skills/mcp-builder/SKILL.md">MCP server design →</a><p>Turn a specific API task into a small set of well-described MCP tools.</p><small>anthropics/skills · Reviewed 2026-12-02</small></li><li><a href="https://github.com/anthropics/skills/blob/6e83444ffacecd38b93d1be8381967de84a427f6/skills/skill-creator/SKILL.md">Skill authoring and evals →</a><p>Compare a reusable skill against baseline prompts before sharing it.</p><small>anthropics/skills · Reviewed 2026-12-02</small></li></ul></aside></div></article></main>
+<footer class="wrap"><span>Claude Code Field Guide · Independent community guide</span><a href="https://github.com/RavaniRoshan/claude-code-ecosystem-guide/blob/main/CONTRIBUTING.md">Curation and contributions →</a></footer>
+<div role="status" class="sr-only" id="copy-status"></div></body></html>

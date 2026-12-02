@@ -1,0 +1,564 @@
+{
+  "version": 2,
+  "installer": "1.10.0",
+  "sources": {
+    "vercel-labs/agent-skills": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "reviewed": "2026-12-02"
+    },
+    "anthropics/skills": {
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "reviewed": "2026-12-02"
+    },
+    "supabase/agent-skills": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "reviewed": "2026-12-02"
+    },
+    "expo/skills": {
+      "commit": "a857fb5364531d58c6e702b3398acfbf40bbaf4b",
+      "reviewed": "2026-12-02"
+    },
+    "cloudflare/skills": {
+      "commit": "42a677cd3f0f328da03c1ccd5e00254120028543",
+      "reviewed": "2026-12-02"
+    },
+    "huggingface/skills": {
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "reviewed": "2026-12-02"
+    },
+    "remotion-dev/skills": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "reviewed": "2026-12-02"
+    },
+    "coreyhaines31/marketingskills": {
+      "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+      "reviewed": "2026-12-02"
+    }
+  },
+  "skills": [
+    {
+      "id": "vercel-react-best-practices",
+      "title": "React performance",
+      "category": "Frontend engineering",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/react-best-practices/SKILL.md",
+      "fit": "Find request waterfalls and expensive component renders in a React or Next.js diff.",
+      "note": "Start with a slow route and a recording or profiler trace. Rules alone cannot establish a speedup."
+    },
+    {
+      "id": "web-design-guidelines",
+      "title": "Web interface review",
+      "category": "Design and accessibility",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/web-design-guidelines/SKILL.md",
+      "fit": "Review focus states, form labels and motion in an existing interface.",
+      "note": "Fetches Vercel’s web guidelines at review time. Keyboard and screen reader checks still need a rendered page."
+    },
+    {
+      "id": "vercel-composition-patterns",
+      "title": "React component composition",
+      "category": "Frontend engineering",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/composition-patterns/SKILL.md",
+      "fit": "Refactor a component whose boolean props have grown into conflicting modes.",
+      "note": "Compare call sites before changing the component API. Especially useful for compound components."
+    },
+    {
+      "id": "vercel-react-native-skills",
+      "title": "React Native performance",
+      "category": "Mobile",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/react-native-skills/SKILL.md",
+      "fit": "Review list rendering and image handling on a real mobile screen.",
+      "note": "Measure on your target device. React DOM advice does not always transfer to native views."
+    },
+    {
+      "id": "writing-guidelines",
+      "title": "Developer documentation review",
+      "category": "Technical writing",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/writing-guidelines/SKILL.md",
+      "fit": "Edit a quick start for scannable steps, runnable examples and clear terminology.",
+      "note": "Reads Vercel’s writing handbook online. Keep your project’s vocabulary when style rules differ."
+    },
+    {
+      "id": "webapp-testing",
+      "title": "Local browser testing",
+      "category": "Testing and triage",
+      "repo": "anthropics/skills",
+      "path": "skills/webapp-testing/SKILL.md",
+      "fit": "Exercise a local web flow with Python Playwright and save evidence of the result.",
+      "note": "Needs a running app, Python Playwright and its Chromium browser. The skill install supplies the helper scripts."
+    },
+    {
+      "id": "frontend-design",
+      "title": "Frontend design",
+      "category": "Design and accessibility",
+      "repo": "anthropics/skills",
+      "path": "skills/frontend-design/SKILL.md",
+      "fit": "Turn a visual brief into a page with a deliberate type hierarchy and layout.",
+      "note": "Bring real content and an existing frontend project, or a clear choice of framework."
+    },
+    {
+      "id": "doc-coauthoring",
+      "title": "Document co-authoring",
+      "category": "Technical writing",
+      "repo": "anthropics/skills",
+      "path": "skills/doc-coauthoring/SKILL.md",
+      "fit": "Build a decision memo from source notes and test whether a reader can follow it.",
+      "note": "Expect a conversation about the audience and the decision. Supply source material first."
+    },
+    {
+      "id": "skill-creator",
+      "title": "Skill authoring and evals",
+      "category": "Agent development",
+      "repo": "anthropics/skills",
+      "path": "skills/skill-creator/SKILL.md",
+      "fit": "Compare a reusable skill against baseline prompts before sharing it.",
+      "note": "Bring representative prompts and define which outputs count as successful. Full eval runs need agent access."
+    },
+    {
+      "id": "mcp-builder",
+      "title": "MCP server design",
+      "category": "Agent development",
+      "repo": "anthropics/skills",
+      "path": "skills/mcp-builder/SKILL.md",
+      "fit": "Turn a specific API task into a small set of well-described MCP tools.",
+      "note": "Start with the target API schema and a fixture. Choose a Python or TypeScript SDK matching your project."
+    },
+    {
+      "id": "xlsx",
+      "title": "Spreadsheet analysis",
+      "category": "Documents and reporting",
+      "repo": "anthropics/skills",
+      "path": "skills/xlsx/SKILL.md",
+      "fit": "Trace a metric to its input cells and preserve formulas when writing a workbook.",
+      "note": "Inspect the upstream license and tool requirements. Some paths use LibreOffice for formula recalculation."
+    },
+    {
+      "id": "pptx",
+      "title": "Editable slide decks",
+      "category": "Documents and reporting",
+      "repo": "anthropics/skills",
+      "path": "skills/pptx/SKILL.md",
+      "fit": "Put a decision and its supporting numbers into an editable PowerPoint deck.",
+      "note": "Review the skill’s rendering dependencies and license. Render slides and check the output visually."
+    },
+    {
+      "id": "supabase-postgres-best-practices",
+      "title": "Postgres migration review",
+      "category": "Database",
+      "repo": "supabase/agent-skills",
+      "path": "skills/supabase-postgres-best-practices/SKILL.md",
+      "fit": "Review a proposed schema change for lock contention, index choice and row access.",
+      "note": "Useful for Postgres outside Supabase too. Compare plans against representative data."
+    },
+    {
+      "id": "supabase",
+      "title": "Supabase project conventions",
+      "category": "Database",
+      "repo": "supabase/agent-skills",
+      "path": "skills/supabase/SKILL.md",
+      "fit": "Check a migration against the way a Supabase app uses Auth, clients and migrations.",
+      "note": "Bring a local project or a development database. Hosted project inspection is optional."
+    },
+    {
+      "id": "expo-native-ui",
+      "title": "Expo native screens",
+      "category": "Mobile",
+      "repo": "expo/skills",
+      "path": "plugins/expo/skills/expo-native-ui/SKILL.md",
+      "fit": "Structure an Expo screen around platform controls, semantic colors and safe areas.",
+      "note": "Particularly useful for iOS conventions. Check the result on every platform you ship."
+    },
+    {
+      "id": "expo-data-fetching",
+      "title": "Expo data fetching",
+      "category": "Mobile",
+      "repo": "expo/skills",
+      "path": "plugins/expo/skills/expo-data-fetching/SKILL.md",
+      "fit": "Model loading, retry and cached states around a network-backed Expo screen.",
+      "note": "Start with a known API shape and a way to simulate a slow or failed request."
+    },
+    {
+      "id": "workers-best-practices",
+      "title": "Workers runtime review",
+      "category": "Cloud and edge",
+      "repo": "cloudflare/skills",
+      "path": "skills/workers-best-practices/SKILL.md",
+      "fit": "Review bindings and request lifetime in a Cloudflare Worker before rollout.",
+      "note": "Check the compatibility date and generated types in the project."
+    },
+    {
+      "id": "durable-objects",
+      "title": "Durable Objects",
+      "category": "Cloud and edge",
+      "repo": "cloudflare/skills",
+      "path": "skills/durable-objects/SKILL.md",
+      "fit": "Design persistent state and coordination for a keyed Worker workload.",
+      "note": "Use when requests for the same object must agree on state. A stateless handler can stay simpler."
+    },
+    {
+      "id": "wrangler",
+      "title": "Wrangler local development",
+      "category": "Cloud and edge",
+      "repo": "cloudflare/skills",
+      "path": "skills/wrangler/SKILL.md",
+      "fit": "Run and debug a Worker that already has a Wrangler config.",
+      "note": "Use an existing wrangler.jsonc, wrangler.json or wrangler.toml. Local emulation is enough for this kit."
+    },
+    {
+      "id": "huggingface-datasets",
+      "title": "Dataset Viewer queries",
+      "category": "Data and ML",
+      "repo": "huggingface/skills",
+      "path": "skills/huggingface-datasets/SKILL.md",
+      "fit": "Inspect splits and sample rows of a Hub dataset before writing model-demo code.",
+      "note": "A public dataset supported by Dataset Viewer is the simplest input. Gated data requires access."
+    },
+    {
+      "id": "huggingface-gradio",
+      "title": "Gradio demos",
+      "category": "Data and ML",
+      "repo": "huggingface/skills",
+      "path": "skills/huggingface-gradio/SKILL.md",
+      "fit": "Wrap a Python function and a few real inputs in a local Gradio demo.",
+      "note": "Needs Python and a compatible Gradio installation. A local preview can use a stub model."
+    },
+    {
+      "id": "remotion-captions",
+      "title": "Timed video captions",
+      "category": "Video production",
+      "repo": "remotion-dev/skills",
+      "path": "skills/remotion-captions/SKILL.md",
+      "fit": "Display timed captions inside a Remotion composition.",
+      "note": "Use a transcript with timestamps or configure one of the transcription options documented upstream."
+    },
+    {
+      "id": "remotion-render",
+      "title": "Remotion rendering",
+      "category": "Video production",
+      "repo": "remotion-dev/skills",
+      "path": "skills/remotion-render/SKILL.md",
+      "fit": "Render a named composition to a video or a still for inspection.",
+      "note": "Needs an existing Remotion project and its browser dependencies. Check the Remotion terms for your use."
+    },
+    {
+      "id": "copywriting",
+      "title": "Product page copy",
+      "category": "Product launches",
+      "repo": "coreyhaines31/marketingskills",
+      "path": "skills/copywriting/SKILL.md",
+      "fit": "Write a landing-page promise that can be demonstrated with the product you have.",
+      "note": "Bring customer language and a working example. Mark unsupported claims before publishing."
+    },
+    {
+      "id": "launch",
+      "title": "Launch planning",
+      "category": "Product launches",
+      "repo": "coreyhaines31/marketingskills",
+      "path": "skills/launch/SKILL.md",
+      "fit": "Turn a release into a channel-specific announcement and a short launch schedule.",
+      "note": "Provide the target user, channel and one measurable action. Publication is a separate decision."
+    }
+  ],
+  "integrations": [
+    {
+      "id": "figma",
+      "title": "Figma",
+      "category": "Design and accessibility",
+      "publisher": "Figma",
+      "endpoint": "https://mcp.figma.com/mcp",
+      "docs": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/",
+      "fit": "Use a selected design frame as the reference for a component review.",
+      "note": "Sign in to Figma through /mcp. Your account needs access to the file. Plan and seat limits can affect requests.",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "supabase-dev",
+      "title": "Supabase development database",
+      "category": "Database",
+      "publisher": "Supabase",
+      "endpoint": "https://mcp.supabase.com/mcp?project_ref=YOUR_DEV_PROJECT_REF&read_only=true&features=database,docs",
+      "docs": "https://supabase.com/docs/guides/ai-tools/mcp",
+      "fit": "Inspect a development schema alongside the migration under review.",
+      "note": "Replace YOUR_DEV_PROJECT_REF with your development project reference before running. Sign in through /mcp. The URL requests read-only access and limits the tool groups.",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "cloudflare-docs",
+      "title": "Cloudflare documentation",
+      "category": "Cloud and edge",
+      "publisher": "Cloudflare",
+      "endpoint": "https://docs.mcp.cloudflare.com/mcp",
+      "docs": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+      "fit": "Look up Worker binding semantics and compatibility details during review.",
+      "note": "The documentation endpoint searches public reference material. It does not deploy a Worker.",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "linear",
+      "title": "Linear",
+      "category": "Testing and triage",
+      "publisher": "Linear",
+      "endpoint": "https://mcp.linear.app/mcp",
+      "docs": "https://linear.app/docs/mcp",
+      "fit": "Read acceptance criteria or an existing bug report while preparing a regression test.",
+      "note": "Authorize your workspace through /mcp. Tools can modify issues within your permissions. The kit only needs an issue read.",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "sentry",
+      "title": "Sentry",
+      "category": "Testing and triage",
+      "publisher": "Sentry",
+      "endpoint": "https://mcp.sentry.dev/mcp/YOUR_ORG/YOUR_PROJECT",
+      "docs": "https://mcp.sentry.dev/",
+      "fit": "Use a recorded exception and its release tag to narrow a regression.",
+      "note": "Replace YOUR_ORG and YOUR_PROJECT with the project slugs. Sign in to Sentry through /mcp and use a redacted event.",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "notion",
+      "title": "Notion",
+      "category": "Technical writing",
+      "publisher": "Notion",
+      "endpoint": "https://mcp.notion.com/mcp",
+      "docs": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "fit": "Read an existing brief or release decision from a workspace page.",
+      "note": "Sign in to Notion through /mcp. Choose a page you can already access. The kits produce local drafts.",
+      "reviewed": "2026-12-02"
+    }
+  ],
+  "kits": [
+    {
+      "id": "react-review",
+      "title": "Review a React pull request",
+      "category": "Frontend engineering",
+      "output": "A review with file-level findings and a browser check for one user-visible regression.",
+      "needs": "A React or Next.js branch, its base commit and a working local dev server. Install Python Playwright and Chromium for the browser step.",
+      "skills": [
+        "vercel-react-best-practices",
+        "web-design-guidelines",
+        "webapp-testing"
+      ],
+      "integrations": [
+        "figma"
+      ],
+      "steps": [
+        "Trace the changed route from its data fetch to its first useful render. Record a waterfall only if the code or trace supports it.",
+        "Walk the changed flow with the keyboard. Compare labels and focus movement with the intended interaction.",
+        "Run a local Playwright check for the riskiest finding. Save a screenshot or failing assertion alongside the review."
+      ],
+      "prompt": "Review this branch against its base. Start with the changed route. Use the React and interface guidelines to identify one material issue, then try to reproduce it locally with webapp-testing. Give me the file, the evidence and a small fix.",
+      "check": "A reviewer can rerun the check. Each finding links to a changed line and includes the observed behavior or states what remains unverified."
+    },
+    {
+      "id": "expo-screen",
+      "title": "Build an offline-aware Expo screen",
+      "category": "Mobile",
+      "output": "An Expo list screen with deliberate loading, empty and offline states.",
+      "needs": "An existing Expo app, an API response fixture and a simulator or device.",
+      "skills": [
+        "expo-native-ui",
+        "expo-data-fetching",
+        "vercel-react-native-skills"
+      ],
+      "integrations": [],
+      "steps": [
+        "Sketch the screen around native controls and the response fields.",
+        "Implement loading and retry states with a fake network failure. Keep cached data visible when appropriate.",
+        "Profile scrolling with representative rows on the target device."
+      ],
+      "prompt": "Use the sample response in this project to build a native list screen. Show the first-load, empty, cached-offline and retry states. Use the project’s existing data library and document how to exercise each state.",
+      "check": "Disable networking after a successful load, reopen the screen, then restore the connection. Verify what users see and that retry recovers."
+    },
+    {
+      "id": "postgres-migration",
+      "title": "Review a Postgres migration",
+      "category": "Database",
+      "output": "A migration review that identifies the affected queries and a repeatable staging check.",
+      "needs": "A SQL migration, its rollback strategy and a development dataset that reflects the relevant access patterns.",
+      "skills": [
+        "supabase-postgres-best-practices",
+        "supabase"
+      ],
+      "integrations": [
+        "supabase-dev"
+      ],
+      "steps": [
+        "Read the migration with its calling code and identify which roles and queries it changes.",
+        "Check index coverage, lock behavior and row access using the Postgres guidance. In a Supabase project, inspect the client and Auth assumptions too.",
+        "Prepare comparison queries and rehearse the migration in a disposable database. Keep hosted MCP inspection read-only."
+      ],
+      "prompt": "Review this migration against its calling code. Flag lock or access risks with line references. Give me a staging rehearsal and rollback check. If I supply schema output, use it. Keep the database unchanged during review.",
+      "check": "The review names the affected role and query. The proposed rehearsal includes a baseline, the changed behavior and a rollback observation."
+    },
+    {
+      "id": "worker-counter",
+      "title": "Build a stateful Worker",
+      "category": "Cloud and edge",
+      "output": "A locally tested Worker with a Durable Object that owns a per-room counter.",
+      "needs": "A Cloudflare Workers project with a Wrangler config, dependencies installed and a local test runner.",
+      "skills": [
+        "durable-objects",
+        "workers-best-practices",
+        "wrangler"
+      ],
+      "integrations": [
+        "cloudflare-docs"
+      ],
+      "steps": [
+        "Choose the room ID as the object identity and define the increment response.",
+        "Implement persistent state in the object, then review the binding and migration configuration.",
+        "Exercise repeated writes and independent room IDs locally through Wrangler."
+      ],
+      "prompt": "Build a local per-room counter using this project’s Durable Objects setup. Reuse the existing Wrangler config. Test concurrent increments for one room, isolation between two rooms and persistence after a local restart. Keep deployment manual.",
+      "check": "Two simultaneous increments are retained. A second room starts from zero. The first room keeps its value after restarting the local server."
+    },
+    {
+      "id": "dataset-demo",
+      "title": "Turn a dataset into a Gradio demo",
+      "category": "Data and ML",
+      "output": "A local demo with examples traceable to a public dataset split.",
+      "needs": "A public Hub dataset with a Dataset Viewer preview, Python and Gradio. A deterministic Python function can stand in for a model.",
+      "skills": [
+        "huggingface-datasets",
+        "huggingface-gradio"
+      ],
+      "integrations": [],
+      "steps": [
+        "Inspect the dataset configuration, split and column types. Select a handful of representative rows.",
+        "Bind those rows to a Gradio input and label the function output in plain language.",
+        "Run one normal row, one missing value and a boundary case locally."
+      ],
+      "prompt": "Inspect the public dataset I provide. Build a local Gradio demo around five rows and my Python function. Record the split and row identifiers. Add an example that shows how a missing value is handled.",
+      "check": "The demo starts locally, returns a result for each valid example and explains the missing input without a traceback."
+    },
+    {
+      "id": "release-brief",
+      "title": "Prepare a product launch",
+      "category": "Product launches",
+      "output": "A launch page draft and a first-day plan tied to one working feature.",
+      "needs": "A release diff, a link or screenshot that demonstrates the feature, the target reader and your launch channel.",
+      "skills": [
+        "launch",
+        "copywriting",
+        "frontend-design"
+      ],
+      "integrations": [
+        "notion"
+      ],
+      "steps": [
+        "Choose one audience and one action they should take after seeing the announcement.",
+        "Draft the headline and proof from the actual release. Remove every claim you cannot show.",
+        "Lay out a launch page around the demonstration and write a first-day checklist for the chosen channel."
+      ],
+      "prompt": "Use this release diff and demo to draft a launch page for the audience I name. Include one demonstrable claim, a clear first action, channel copy and a first-day checklist. Leave the announcement as a draft.",
+      "check": "A new reader can identify who the release serves and reach the working feature. Each product claim has a visible example."
+    },
+    {
+      "id": "decision-deck",
+      "title": "Turn a workbook into a decision deck",
+      "category": "Documents and reporting",
+      "output": "An editable deck with a recommendation and figures traceable to cells in the source workbook.",
+      "needs": "A workbook, a decision owner and the presentation skill’s document-rendering dependencies.",
+      "skills": [
+        "xlsx",
+        "doc-coauthoring",
+        "pptx"
+      ],
+      "integrations": [
+        "notion"
+      ],
+      "steps": [
+        "Check units and formulas for the cells that support the proposed decision.",
+        "Write a one-page brief that distinguishes measurements from assumptions.",
+        "Build an editable deck and render each slide to check charts and labels."
+      ],
+      "prompt": "Trace the decision in this workbook to specific cells. Draft the recommendation for the decision owner, then build an editable slide deck. Include the source range for each headline number and flag any missing evidence.",
+      "check": "Recalculate one headline number from the cited cells. Open the deck, edit its title and inspect the rendered slide at presentation size."
+    },
+    {
+      "id": "captioned-demo",
+      "title": "Caption a product walkthrough",
+      "category": "Video production",
+      "output": "A captioned MP4 and a still frame for a release post.",
+      "needs": "A working Remotion composition, a screen recording and timestamped transcript. Use media you can publish.",
+      "skills": [
+        "remotion-captions",
+        "remotion-render"
+      ],
+      "integrations": [],
+      "steps": [
+        "Map transcript timestamps to the project frame rate and place captions away from the controls being demonstrated.",
+        "Preview the longest caption and a transition in Remotion Studio.",
+        "Render the named composition and a representative still."
+      ],
+      "prompt": "Add captions to this walkthrough using its timestamped transcript. Keep the product controls visible. Render the named composition to MP4 and export one still where the feature is easy to see.",
+      "check": "Play the first and last spoken lines against the captions. Check the still at phone width and confirm the output duration matches the composition."
+    },
+    {
+      "id": "mcp-tool",
+      "title": "Build and evaluate an MCP tool",
+      "category": "Agent development",
+      "output": "A local, read-only tool with a fixture-backed evaluation and a documented client call.",
+      "needs": "A small API contract, sanitized example responses and a local MCP SDK project. Live Claude API calls require your own credentials. Claude Code includes /claude-api for client-side SDK questions.",
+      "skills": [
+        "mcp-builder",
+        "skill-creator"
+      ],
+      "integrations": [],
+      "steps": [
+        "Design one read operation with an explicit input schema and a predictable failure response.",
+        "Exercise it from a client using fixtures, recording the tool request and the returned result.",
+        "Write a small skill that teaches the call and compare it with a baseline on ambiguous prompts."
+      ],
+      "prompt": "Build one local MCP tool for the read operation in this API contract. Use fixture data. Document how an Anthropic SDK client could call it, then draft a skill and three eval prompts. Include a case where the tool should stay unused.",
+      "check": "A valid input returns the expected fixture, an invalid input produces a useful error, and the eval records when the tool should be called."
+    },
+    {
+      "id": "incident-repro",
+      "title": "Turn a bug report into a regression test",
+      "category": "Testing and triage",
+      "output": "A repeatable local browser test and a handoff linked to the original symptom.",
+      "needs": "A redacted stack trace or bug report, a local app, Python Playwright and Chromium. A pasted issue is enough.",
+      "skills": [
+        "webapp-testing",
+        "writing-guidelines"
+      ],
+      "integrations": [
+        "sentry",
+        "linear"
+      ],
+      "steps": [
+        "Reduce the report to one URL, input and observable failure. Resolve release-specific details from an event or a redacted excerpt.",
+        "Recreate the user flow locally and save a failing assertion. Repeat it against the proposed fix.",
+        "Write a handoff a teammate can run, with environment assumptions and the expected result."
+      ],
+      "prompt": "Use this redacted issue to reproduce one failure locally. Write a Playwright test that fails before the fix and passes after it. Draft a handoff with commands and observed output. Leave external issues unchanged.",
+      "check": "A teammate can run the same test on both revisions and observe the failure and recovery."
+    },
+    {
+      "id": "component-api",
+      "title": "Simplify a component API",
+      "category": "Design and accessibility",
+      "output": "A composable React component with migrated examples and a keyboard interaction check.",
+      "needs": "A React component with awkward modes, two real call sites and the supported React version.",
+      "skills": [
+        "vercel-composition-patterns",
+        "web-design-guidelines"
+      ],
+      "integrations": [
+        "figma"
+      ],
+      "steps": [
+        "List the invalid prop combinations and identify which call sites rely on each mode.",
+        "Replace one problematic branch with composition and migrate the two examples.",
+        "Exercise focus and accessible naming across both variants."
+      ],
+      "prompt": "Review this component and two real call sites. Simplify its API using composition where appropriate. Preserve keyboard behavior and list the migration steps for existing callers.",
+      "check": "Both examples compile and their keyboard flows still work. The documented API makes the old invalid combination difficult to express."
+    }
+  ]
+}
