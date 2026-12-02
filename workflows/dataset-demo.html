@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turn a dataset into a Gradio demo | Claude Code Field Guide</title>
+<meta name="description" content="A local demo with examples traceable to a public dataset split."><meta property="og:type" content="website">
+<meta property="og:title" content="Turn a dataset into a Gradio demo | Claude Code Field Guide"><meta property="og:description" content="A local demo with examples traceable to a public dataset split.">
+<meta property="og:image" content="https://ravaniroshan.github.io/claude-code-ecosystem-guide/docs/assets/v2-catalog.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ravaniroshan.github.io/claude-code-ecosystem-guide/workflows/dataset-demo.html"><link rel="stylesheet" href="../site/guide.css">
+<script defer src="../site/guide.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><nav class="wrap"><a class="brand" href="../index.html"><span aria-hidden="true" class="mark">fg</span>Claude Code Field Guide</a>
+<div class="links"><a href="../index.html#workflows">Workflows</a><a href="../index.html#catalog">Catalog</a><a href="../directory.html">Directory</a><a href="https://github.com/RavaniRoshan/claude-code-ecosystem-guide">GitHub</a></div></nav></header>
+<main id="main" class="wrap"><article class="kit-page"><a class="back" href="../index.html#workflows">← All workflows</a>
+<header><div class="eyebrow">Data and ML / Workflow kit</div><h1>Turn a dataset into a Gradio demo</h1><p class="lead">A local demo with examples traceable to a public dataset split.</p></header>
+<div class="kit-columns"><div class="kit-main"><section><h2>Install the skills</h2>
+<p>From the project you want to work in, use Node.js 22.20 or later, npm and Git. Run the block below to copy the selected skills into <code>.claude/skills/</code>. Existing copies with the same names can be replaced.</p>
+<div class="snippet"><div class="snip-head"><span>Project terminal</span><button type="button" class="copy" hidden>Copy</button></div>
+<pre tabindex="0"><code>npx --yes skills@1.10.0 add huggingface/skills@b76dfd959d2b2efdd4ccd385df702a962b659cf2 --skill huggingface-datasets huggingface-gradio --agent claude-code --copy --yes</code></pre></div><p>Start Claude Code in that project and enter <code>/skills</code> to check the installed names.</p></section>
+<section><h2>Try it on your project</h2><p><strong>Bring along</strong> · A public Hub dataset with a Dataset Viewer preview, Python and Gradio. A deterministic Python function can stand in for a model.</p><ol class="steps"><li>Inspect the dataset configuration, split and column types. Select a handful of representative rows.</li><li>Bind those rows to a Gradio input and label the function output in plain language.</li><li>Run one normal row, one missing value and a boundary case locally.</li></ol><div class="snippet"><div class="snip-head"><span>Starter prompt</span><button type="button" class="copy" hidden>Copy</button></div>
+<pre tabindex="0"><code>Inspect the public dataset I provide. Build a local Gradio demo around five rows and my Python function. Record the split and row identifiers. Add an example that shows how a missing value is handled.</code></pre></div></section>
+<section class="result"><h2>Check the result</h2><p>The demo starts locally, returns a result for each valid example and explains the missing input without a traceback.</p></section>
+</div><aside class="kit-aside"><div class="eyebrow">In this kit</div><ul><li><a href="https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/huggingface-datasets/SKILL.md">Dataset Viewer queries →</a><p>Inspect splits and sample rows of a Hub dataset before writing model-demo code.</p><small>huggingface/skills · Reviewed 2026-12-02</small></li><li><a href="https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/huggingface-gradio/SKILL.md">Gradio demos →</a><p>Wrap a Python function and a few real inputs in a local Gradio demo.</p><small>huggingface/skills · Reviewed 2026-12-02</small></li></ul></aside></div></article></main>
+<footer class="wrap"><span>Claude Code Field Guide · Independent community guide</span><a href="https://github.com/RavaniRoshan/claude-code-ecosystem-guide/blob/main/CONTRIBUTING.md">Curation and contributions →</a></footer>
+<div role="status" class="sr-only" id="copy-status"></div></body></html>

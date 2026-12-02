@@ -1,8 +1,6 @@
 name: Monthly data refresh
 
-# Pulls live star counts for all 118 repos, updates index.html,
-# and opens a PR. Merge it to publish the refresh (and use its diff
-# as social content: "what changed in the Claude Code ecosystem").
+# Updates the directory snapshot only after a complete GitHub read.
 
 on:
   schedule:
@@ -11,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   refresh:
@@ -39,5 +38,5 @@ jobs:
 
             **Reviewer checklist**
             - [ ] Spot-check a few counts against the repos
-            - [ ] Merge → the site's "verified" date updates automatically
+            - [ ] Merge → the directory’s "verified" date updates automatically
             - [ ] Copy the diff summary for the monthly "what changed" post

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Refresh star counts in index.html from the GitHub REST API.
+"""Refresh star counts in directory.html from the GitHub REST API.
 
 Updates: per-repo star numbers + bar widths, the four hero stats,
 and the "verified <date>" notes in the header kicker and footer.
 
 Usage:
   python scripts/refresh-stars.py --dry-run   # print the diff, change nothing
-  python scripts/refresh-stars.py             # rewrite index.html in place
+  python scripts/refresh-stars.py             # rewrite directory.html in place
 
 Needs GITHUB_TOKEN (or gh CLI auth) — ~118 API calls, one per repo.
 """
@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGE = ROOT / "index.html"
+PAGE = ROOT / "directory.html"
 MIN_BAR = 157  # smallest star count used to calibrate bar widths
 
 
@@ -55,7 +55,7 @@ def fmt_k(stars):
 
 
 def bar_w(stars):
-    return max(17, min(44, round(17 + 8 * math.log10(stars / MIN_BAR))))
+    return max(17, min(44, round(17 + 8 * math.log10(max(1, stars) / MIN_BAR))))
 
 
 def main():
@@ -70,30 +70,32 @@ def main():
         r'<span class="bar"><i style="width:(\d+)px"></i></span>'
     )
     rows = list(row_re.finditer(html))
-    if not rows:
-        sys.exit("No rows matched — markup changed?")
+    if not rows or len(rows) != html.count('<td class="repo">'):
+        sys.exit("Directory row format changed. Kept the previous snapshot.")
 
     stats, errors, out, last = {}, [], [], 0
     for m in rows:
         slug = m.group(1)
-        stars = None
         try:
-            stars = api(slug, tok).get("stargazers_count")
+            stars = api(slug, tok)["stargazers_count"]
+            if type(stars) is not int or stars < 0:
+                raise ValueError("Missing or invalid star count")
         except Exception as e:
             errors.append((slug, str(e)))
-        if stars is None:
             out.append(html[last:m.end(4)])
             last = m.end(4)
             continue
         stats[slug] = stars
-        seg = html[m.start(3):m.end(4)]
-        seg = seg.replace(m.group(3), fmt_k(stars), 1)
-        seg = seg.replace(f'width:{m.group(4)}px', f'width:{bar_w(stars)}px', 1)
-        out.append(html[last:m.start(3)], )
-        out.append(seg)
+        out.extend((html[last:m.start(3)], fmt_k(stars),
+                    html[m.end(3):m.start(4)], str(bar_w(stars))))
         last = m.end(4)
     out.append(html[last:])
     new_html = "".join(out)
+
+    if errors:
+        for slug, message in errors:
+            print(f"{slug}: {message}", file=sys.stderr)
+        sys.exit("Incomplete GitHub snapshot. Kept the previous directory and dates.")
 
     total = sum(stats.values())
     total_m = (f"{total / 1e6:.2f}".rstrip("0").rstrip(".")) + "M"
@@ -107,13 +109,8 @@ def main():
         (r'Star counts: GitHub REST API, [^.]+\. ', f'Star counts: GitHub REST API, {today}. '),
     ]:
         new_html, n = re.subn(pat, repl, new_html, count=1)
-        if n == 0 and not dry:
-            print(f"! could not update: {pat}")
-
-    if errors:
-        print(f"! {len(errors)} repo(s) failed (kept old numbers):")
-        for slug, e in errors:
-            print(f"   {slug}: {e}")
+        if n == 0:
+            sys.exit(f"Snapshot field missing: {pat}")
 
     if dry:
         import difflib
